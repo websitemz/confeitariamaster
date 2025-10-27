@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Confeitaria - Aprenda a Fazer Bolos Incríveis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --rosa: #FF6B8B;
+            --rosa-claro: #FFB6C1;
+            --dourado: #D4AF37;
+            --marrom: #8B4513;
+            --creme: #FFF8F0;
+            --texto: #5D4037;
+        }
+
+        body {
+            background-color: var(--creme);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* Header Melhorado */
+        header {
+            background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(139, 69, 19, 0.9)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><polygon fill="white" points="0,0 1000,1000 0,1000"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: slideDown 1s ease-out;
+        }
+
+        .slogan {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        .social-header {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            position: relative;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icon:hover {
+            background: var(--dourado);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212,175,55,0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--rosa), var(--dourado));
+            color: white;
+            padding: 18px 45px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            position: relative;
+            animation: pulse 2s infinite;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+            animation: none;
+        }
+
+        /* Seções */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.8rem;
+            color: var(--marrom);
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        h2:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--rosa), var(--dourado));
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        /* Cursos com Fotos */
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .curso-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,107,139,0.2);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .curso-card:nth-child(1) { animation-delay: 0.3s; }
+        .curso-card:nth-child(2) { animation-delay: 0.5s; }
+        .curso-card:nth-child(3) { animation-delay: 0.7s; }
+
+        .curso-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .curso-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .curso-card:hover .curso-img {
+            transform: scale(1.1);
+        }
+
+        .curso-preco {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--dourado);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .curso-info {
+            padding: 25px;
+        }
+
+        .curso-info h3 {
+            margin-bottom: 15px;
+            color: var(--marrom);
+            font-size: 1.5rem;
+        }
+
+        .horario-local {
+            background: var(--creme);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid var(--dourado);
+        }
+
+        .horario-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .horario-item i {
+            color: var(--dourado);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .curso-lista {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .curso-lista li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .curso-lista li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--dourado);
+            font-weight: bold;
+        }
+
+        /* Botão para Mostrar Formulário */
+        .form-toggle-container {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .toggle-button {
+            background: linear-gradient(45deg, var(--rosa), var(--dourado));
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,139,0.3);
+        }
+
+        .toggle-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,139,0.4);
+        }
+
+        /* Formulário Escondido Inicialmente */
+        #inscricao {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: none;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        #inscricao.visible {
+            display: block;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--marrom);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--rosa);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,107,139,0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--rosa), var(--dourado));
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        /* Localização no Final */
+        #localizacao {
+            background: linear-gradient(135deg, var(--rosa-claro) 0%, var(--creme) 100%);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-top: 60px;
+        }
+
+        .localizacao-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .mapa-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+
+        .mapa {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .info-local {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            color: var(--dourado);
+            font-size: 1.3rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        /* Galeria de Alunas */
+        #galeria {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .galeria-item:nth-child(1) { animation-delay: 0.4s; }
+        .galeria-item:nth-child(2) { animation-delay: 0.6s; }
+        .galeria-item:nth-child(3) { animation-delay: 0.8s; }
+        .galeria-item:nth-child(4) { animation-delay: 1s; }
+
+        .galeria-item:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .galeria-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(139,69,19,0.9));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            transform: translateY(0);
+        }
+
+        /* Depoimentos com WhatsApp */
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .depoimento-card {
+            background: white;
+            padding: 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .depoimento-card:nth-child(1) { animation-delay: 0.3s; }
+        .depoimento-card:nth-child(2) { animation-delay: 0.5s; }
+        .depoimento-card:nth-child(3) { animation-delay: 0.7s; }
+
+        .whatsapp-chat {
+            background: #25D366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            padding: 20px;
+            background: #f0f0f0;
+            min-height: 200px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            animation: messageSlide 0.5s ease-out;
+        }
+
+        .message.received {
+            background: white;
+            border-bottom-left-radius: 5px;
+            margin-right: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message.sent {
+            background: #DCF8C6;
+            border-bottom-right-radius: 5px;
+            margin-left: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: #999;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        /* Contato */
+        #contato {
+            background: var(--marrom);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin: 40px auto;
+        }
+
+        #contato h2 {
+            color: white;
+        }
+
+        #contato h2:after {
+            background: var(--dourado);
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: white;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 20px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+        }
+
+        .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .social-footer .social-icon {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-footer .social-icon:hover {
+            background: var(--dourado);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--texto);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        /* Animações */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .cursos-grid, .depoimentos-grid, .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .localizacao-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            #inscricao, #localizacao, #galeria {
+                padding: 30px 20px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .mapa-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho Melhorado com Redes Sociais -->
+    <header>
+        <h1 class="logo">Confeitaria Master</h1>
+        <p class="slogan">Aprenda a criar bolos incríveis e doces sofisticados com nossos cursos especializados</p>
+        
+        <div class="social-header">
+            <a href="https://facebook.com/confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com/confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://tiktok.com/@confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://youtube.com/confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+
+        <a href="#cursos" class="cta-button">Ver Cursos Disponíveis</a>
+    </header>
+
+    <!-- Cursos Disponíveis com Fotos -->
+    <section id="cursos">
+        <h2>Nossos Cursos</h2>
+        <div class="cursos-grid">
+            <!-- Curso 1 -->
+            <div class="curso-card">
+                <div class="curso-img" style="background-image: url('https://i.pinimg.com/1200x/59/21/3f/59213f92bab93f576ff01a986a1f5a21.jpg')">
+                    <div class="curso-preco">3.500 MZN</div>
+                </div>
+                <div class="curso-info">
+                    <h3>Bolos Decorados Profissionais</h3>
+                    <p>Aprenda técnicas avançadas de decoração e confeite bolos que impressionam.</p>
+                    
+                    <div class="horario-local">
+                        <div class="horario-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <strong>Datas:</strong> 15, 22, 29 de Janeiro
+                        </div>
+                        <div class="horario-item">
+                            <i class="fas fa-clock"></i>
+                            <strong>Horário:</strong> 14h00 - 18h00
+                        </div>
+                        <div class="horario-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Local:</strong> Malhampsene
+                        </div>
+                    </div>
+
+                    <ul class="curso-lista">
+                        <li>8 horas de curso prático</li>
+                        <li>Material incluído</li>
+                        <li>Certificado de conclusão</li>
+                        <li>Receitas exclusivas</li>
+                        <li>Suporte pós-curso</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Curso 2 -->
+            <div class="curso-card">
+                <div class="curso-img" style="background-image: url('https://i.pinimg.com/1200x/a1/83/d8/a183d8d4c60a681db2dd64c22186029f.jpg')">
+                    <div class="curso-preco">2.800 MZN</div>
+                </div>
+                <div class="curso-info">
+                    <h3>Doces Finos e Sobremesas</h3>
+                    <p>Domine a arte dos doces sofisticados para eventos especiais.</p>
+                    
+                    <div class="horario-local">
+                        <div class="horario-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <strong>Datas:</strong> 20, 27 de Janeiro
+                        </div>
+                        <div class="horario-item">
+                            <i class="fas fa-clock"></i>
+                            <strong>Horário:</strong> 09h00 - 13h00
+                        </div>
+                        <div class="horario-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Local:</strong> Malhampsene
+                        </div>
+                    </div>
+
+                    <ul class="curso-lista">
+                        <li>6 horas intensivas</li>
+                        <li>Ingredientes premium</li>
+                        <li>Certificado profissional</li>
+                        <li>+15 receitas</li>
+                        <li>Kit de ferramentas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Curso 3 -->
+            <div class="curso-card">
+                <div class="curso-img" style="background-image: url('https://i.pinimg.com/1200x/7d/9d/77/7d9d7712cf7fe5c0e547658c28455414.jpg')">
+                    <div class="curso-preco">2.000 MZN</div>
+                </div>
+                <div class="curso-info">
+                    <h3>Confeitaria para Iniciantes</h3>
+                    <p>Comece sua jornada na confeitaria com técnicas fundamentais.</p>
+                    
+                    <div class="horario-local">
+                        <div class="horario-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <strong>Datas:</strong> Todos os Sábados
+                        </div>
+                        <div class="horario-item">
+                            <i class="fas fa-clock"></i>
+                            <strong>Horário:</strong> 10h00 - 12h00
+                        </div>
+                        <div class="horario-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Local:</strong> Malhampsene
+                        </div>
+                    </div>
+
+                    <ul class="curso-lista">
+                        <li>4 horas de aprendizado</li>
+                        <li>Para todos os níveis</li>
+                        <li>Receitas básicas</li>
+                        <li>Material incluso</li>
+                        <li>Acesso ao grupo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão para Mostrar Formulário -->
+        <div class="form-toggle-container">
+            <button class="toggle-button" onclick="mostrarFormulario()">
+                <i class="fas fa-edit"></i> Quero Me Inscrever!
+            </button>
+        </div>
+    </section>
+
+    <!-- Galeria de Alunas -->
+    <section id="galeria">
+        <h2>Nossas Alunas em Ação</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item">
+                <div class="galeria-img" style="background-image: url('https://i.pinimg.com/736x/54/f1/e9/54f1e9aef3e960f08cd6774eedaac44f.jpg')"></div>
+                <div class="galeria-overlay">
+                    <h4>Maria - Bolos Decorados</h4>
+                    <p>Primeiro bolo profissional</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-img" style="background-image: url('https://i.pinimg.com/736x/84/b9/3b/84b93b74ba781187757e0c4472b8b227.jpg')"></div>
+                <div class="galeria-overlay">
+                    <h4>Ana - Doces Finos</h4>
+                    <p>Trabalho do curso avançado</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-img" style="background-image: url('https://i.pinimg.com/1200x/db/c8/b6/dbc8b65ef07497717ce5ae5dfc9114c4.jpg')"></div>
+                <div class="galeria-overlay">
+                    <h4>Carla - Iniciante</h4>
+                    <p>Progresso em 2 semanas</p>
+                </div>
+            </div>
+            <div class="galeria-item">
+                <div class="galeria-img" style="background-image: url('https://i.pinimg.com/1200x/0d/45/02/0d45021585fd2e515a5863660c977ec1.jpg')"></div>
+                <div class="galeria-overlay">
+                    <h4>Sofia - Confeitaria</h4>
+                    <p>pastel de Chocolate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos com Simulação WhatsApp -->
+    <section id="depoimentos">
+        <h2>O que Nossas Alunas Dizem</h2>
+        <div class="depoimentos-grid">
+            <div class="depoimento-card">
+                <div class="whatsapp-chat">
+                    <i class="fab fa-whatsapp"></i> Conversa com Maria
+                </div>
+                <div class="chat-messages">
+                    <div class="message received">
+                        Olá! Acabei de fazer meu primeiro bolo profissional depois do curso!
+                        <div class="message-time">10:15</div>
+                    </div>
+                    <div class="message sent">
+                        Que maravilha, Maria! Ficou lindo! 🎂
+                        <div class="message-time">10:16</div>
+                    </div>
+                    <div class="message received">
+                        Já recebi 3 encomendas! O curso mudou minha vida!
+                        <div class="message-time">10:17</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="depoimento-card">
+                <div class="whatsapp-chat">
+                    <i class="fab fa-whatsapp"></i> Conversa com Ana
+                </div>
+                <div class="chat-messages">
+                    <div class="message received">
+                        Professora, consegui fazer os doces para o casamento!
+                        <div class="message-time">14:30</div>
+                    </div>
+                    <div class="message sent">
+                        Ficaram perfeitos! Orgulhosa de você! 💫
+                        <div class="message-time">14:31</div>
+                    </div>
+                    <div class="message received">
+                        O cliente amou! Vou fazer mais 100 doces para sábado!
+                        <div class="message-time">14:32</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="depoimento-card">
+                <div class="whatsapp-chat">
+                    <i class="fab fa-whatsapp"></i> Conversa com Carla
+                </div>
+                <div class="chat-messages">
+                    <div class="message received">
+                        Nunca imaginei que conseguiria decorar bolos assim!
+                        <div class="message-time">09:45</div>
+                    </div>
+                    <div class="message sent">
+                        Você tem talento! Continue praticando! ✨
+                        <div class="message-time">09:46</div>
+                    </div>
+                    <div class="message received">
+                        Minha família não acredita que fui eu que fiz! Obrigada!
+                        <div class="message-time">09:47</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Inscrição (Escondido Inicialmente) -->
+    <section id="inscricao">
+        <h2>Faça Sua Inscrição</h2>
+        <div class="form-container">
+            <form id="formInscricaoCurso" action="https://formsubmit.co/seuemail@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Nova Inscrição - Curso Confeitaria">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">WhatsApp *</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="curso">Curso de Interesse *</label>
+                    <select id="curso" name="curso" required>
+                        <option value="">Selecione o curso</option>
+                        <option value="bolos_decorados">Bolos Decorados Profissionais - 3.500 MZN</option>
+                        <option value="doces_finos">Doces Finos e Sobremesas - 2.800 MZN</option>
+                        <option value="confeitaria_basica">Confeitaria para Iniciantes - 2.000 MZN</option>
+                        <option value="outro">Ainda não sei - Quero mais informações</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="horario">Preferência de Horário</label>
+                    <select id="horario" name="horario">
+                        <option value="">Qualquer horário</option>
+                        <option value="manha">Manhã (8h-12h)</option>
+                        <option value="tarde">Tarde (14h-18h)</option>
+                        <option value="sabado">Sábado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem ou Dúvida</label>
+                    <textarea id="mensagem" name="mensagem" rows="4" placeholder="Tem alguma dúvida sobre o curso? Preferência de data?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" onclick="enviarWhatsApp()">
+                    <i class="fas fa-paper-plane"></i> Enviar Inscrição
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Localização no Final -->
+    <section id="localizacao">
+        <h2>Onde Ficamos</h2>
+        <div class="localizacao-container">
+            <div class="mapa-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3587.895123456789!2d32.583189!3d-25.9665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDU4JzAwLjQiUyAzMsKwMzQnNTkuNCJF!5e0!3m2!1spt!2smz!4v1234567890" 
+                        class="mapa" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div class="info-local">
+                <h3 style="color: var(--marrom); margin-bottom: 20px;">Informações do Local</h3>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Endereço</strong><br>
+                        Rua das Confeiteiras, Nº 123<br>
+                        Bairro Malhampsene<br>
+                        Maputo, Moçambique
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horário de Funcionamento</strong><br>
+                        Segunda a Sexta: 8h00 - 18h00<br>
+                        Sábado: 8h00 - 16h00<br>
+                        Domingo: Fechado
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-car"></i>
+                    <div>
+                        <strong>Estacionamento</strong><br>
+                        Estacionamento gratuito disponível<br>
+                        Área segura e monitorizada
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-bus"></i>
+                    <div>
+                        <strong>Transporte Público</strong><br>
+                        Paragem de chapa a 200m<br>
+                        Chapas: 102, 215, 304
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato com Redes Sociais -->
+    <section id="contato">
+        <h2>Fale Connosco</h2>
+        <p>Tem dúvidas sobre os cursos? Entre em contacto diretamente!</p>
+        
+        <a href="https://wa.me/258841234567?text=Olá! Gostaria de saber mais sobre os cursos de confeitaria" 
+           class="whatsapp-button" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+
+        <div class="social-footer">
+            <a href="https://facebook.com/confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com/confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://tiktok.com/@confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://youtube.com/confeitariamaster" class="social-icon" target="_blank">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+
+        <p style="margin-top: 20px; opacity: 0.8;">
+            Email: info@confeitariamaster.co.mz<br>
+            Telefone: +258 84 123 4567
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Confeitaria Master. Todos os direitos reservados.</p>
+        <p>Desenvolvido por J.Bie@MozWeb</p>
+    </footer>
+
+    <script>
+        // Função para mostrar o formulário
+        function mostrarFormulario() {
+            const formulario = document.getElementById('inscricao');
+            formulario.classList.add('visible');
+            formulario.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Animação de mensagens do WhatsApp
+        function animateMessages() {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach((message, index) => {
+                message.style.animationDelay = `${index * 0.5}s`;
+            });
+        }
+
+        // Função para enviar para WhatsApp além do formulário
+        function enviarWhatsApp() {
+            setTimeout(() => {
+                const nome = document.getElementById('nome').value;
+                const telefone = document.getElementById('telefone').value;
+                const curso = document.getElementById('curso').value;
+                const horario = document.getElementById('horario').value;
+                
+                if (nome && telefone && curso) {
+                    let mensagem = `🎂 NOVA INSCRIÇÃO NO CURSO 🎂\n\n`;
+                    mensagem += `Nome: ${nome}\n`;
+                    mensagem += `Telefone: ${telefone}\n`;
+                    mensagem += `Curso: ${curso}\n`;
+                    if (horario) {
+                        mensagem += `Horário Preferido: ${horario}\n`;
+                    }
+                    mensagem += `\nData: ${new Date().toLocaleString()}`;
+                    
+                    const urlWhatsApp = `https://wa.me/258849183708?text=${encodeURIComponent(mensagem)}`;
+                    window.open(urlWhatsApp, '_blank');
+                }
+            }, 1000);
+        }
+
+        // Inicializar animações quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            animateMessages();
+            
+            // Observador de interseção para animações ao scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.curso-card, .galeria-item, .depoimento-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Confirmação de envio do formulário
+        document.getElementById('formInscricaoCurso').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Inscrição enviada com sucesso! Entraremos em contacto em breve.');
+            this.submit();
+            setTimeout(() => {
+                this.reset();
+            }, 2000);
+        });
+
+        // Efeito de rolagem suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
